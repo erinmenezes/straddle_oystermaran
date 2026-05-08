@@ -1,0 +1,125 @@
+
+
+
+<?xml version="1.0" ?>
+<sdf version="1.7">
+    <model name="msd">
+		<static>false</static>
+    	<self_collide>true</self_collide>
+
+		<include>
+			<name>floor</name>
+			<pose>0 0 -2 0 0 0</pose>
+			<uri>model://ocean_floor</uri>    
+		</include>
+
+		<include>
+			<name>left_wall</name>
+			<pose>0 0 0 0 0 0</pose>
+			<uri>model://wall</uri>    
+		</include>
+
+		<include>
+			<name>right_wall</name>
+			<pose>4 0 0 0 0 0</pose> 
+			<uri>model://wall</uri>    
+		</include>
+
+		<include>
+			<name>basket</name>
+			<pose>2 0 0 0 0 1.57</pose>
+			<uri>model://oyster_basket</uri>    
+		</include>
+
+		<include>
+			<name>left_left_pole</name>
+			<pose> 0.65 0 0 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		<include>
+			<name>left_right_pole</name>
+			<pose> 1.35 0 0 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+
+		<include>
+			<name>right_left_pole</name>
+			<pose> 2.65 0 0 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		<include>
+			<name>right_right_pole</name>
+			<pose> 3.35 0 0 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		
+
+		<joint name="left_wall_pole" type="ball">
+            <parent>left_wall::wall_link</parent>
+            <child>left_left_pole::pole</child>
+            <pose>0 0 -0.275 0 0 0</pose>  
+        </joint>
+
+         <joint name="left_poles" type="prismatic">
+            <parent>left_left_pole::pole</parent>
+            <child>left_right_pole::pole</child>
+            <pose>0 0 -0.35 0 0 0</pose>  
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                    <lower>-0.5</lower>
+                    <upper>0.5</upper>
+                </limit>
+                <dynamics>
+                    <spring_reference> 0 </spring_reference>
+                    <spring_stiffness> 150 </spring_stiffness>
+                </dynamics>
+            </axis>
+        </joint>
+
+        <joint name="left_basket_pole" type="ball">
+            <parent>left_right_pole::pole</parent>
+            <child>basket::basket_body</child>
+            <pose>0 0.375 0 0 0 0</pose>  
+        </joint>
+
+
+		<joint name="right_basket_pole" type="ball">
+            <parent>basket::basket_body</parent>
+            <child>right_left_pole::pole</child>
+            <pose>0 0 -0.275 0 0 0</pose>  
+        </joint>
+
+		<joint name="right_poles" type="prismatic">
+            <parent>right_left_pole::pole</parent>
+            <child>right_right_pole::pole</child>
+            <pose>0 0 -0.35 0 0 0</pose>  
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                    <lower>-0.5</lower>
+                    <upper>0.5</upper>
+                </limit>
+                <dynamics>
+                    <spring_reference> 0 </spring_reference>
+                    <spring_stiffness> 150 </spring_stiffness>
+                </dynamics>
+            </axis>
+        </joint>
+
+		<joint name="right_wall_pole" type="ball">
+            <parent>right_right_pole::pole</parent>
+            <child>right_wall::wall_link</child>
+            <pose>-0.375 0 0 0 0 0</pose>  
+        </joint>
+
+        
+
+	
+	
+	</model>
+</sdf>

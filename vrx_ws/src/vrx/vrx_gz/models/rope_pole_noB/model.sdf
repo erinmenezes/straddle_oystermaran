@@ -1,0 +1,64 @@
+
+<!-- EMM  --> 
+
+<sdf version="1.7">
+  <model name="rope_pole_noB">
+    <static>false</static>
+
+    <link name="pole">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+          <mass> 0.01 </mass>
+          <inertia>
+            <ixx>0.01</ixx>
+            <iyy>0.01</iyy>
+            <izz>0.01</izz>
+          </inertia>
+      </inertial>
+      <collision name="collision">
+          <geometry>
+          <cylinder>
+              <radius> 0.02 </radius>
+              <length> 0.4 </length>
+          </cylinder>
+          </geometry>
+      </collision>
+      <visual name="visual">
+          <geometry>
+          <cylinder>
+              <radius> 0.02 </radius>
+              <length> 0.4 </length>
+          </cylinder>
+          </geometry>
+          <material>
+          <ambient>0.1 0.6 0.1 1</ambient>
+          <spectral>0.1 0.6 0.1 1</spectral>
+          <emissive>0.1 0.6 0.1 1</emissive>
+          </material>
+      </visual>
+    </link>
+
+    <!-- <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+        <fluid_density>1000</fluid_density>
+        <fluid_level>0.0</fluid_level>
+        <linear_drag>25.0</linear_drag>
+        <angular_drag>2.0</angular_drag>
+        <buoyancy name="collision">
+            <link_name>pole</link_name>
+            <pose>0 0 0 0 0 0</pose>
+            <geometry>
+            <cylinder>
+                <radius> 0.02 </radius> 
+                <length> 0.4 </length> 
+            </cylinder>
+            </geometry>
+        </buoyancy>
+        <wavefield>
+            <topic>/vrx/wavefield/parameters</topic>
+        </wavefield>
+    </plugin> -->
+      
+
+  </model>
+</sdf>

@@ -1,0 +1,345 @@
+
+
+
+<?xml version="1.0" ?>
+<sdf version="1.7">
+    <model name="flippy_twoThrusters">
+		<!-- <enable_wind>true</enable_wind> -->
+
+		<!-- Left Hull link -->
+		<link name="left_hull">
+			<pose>0.48 0 0 0 0 0</pose> <!-- originally 0.4572-->
+			<visual name="visual_left">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull_left_3.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<collision name="collision_left">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull_left_collision_3.stl</uri>
+					</mesh>
+				</geometry>
+			</collision>
+			<inertial>
+				<mass>69</mass>
+				<inertia>
+					<ixx>23.23</ixx>
+					<iyy>0.46</iyy>
+					<izz>23.23</izz>
+				</inertia>
+			</inertial>
+		</link>
+
+		<!-- Right Hull link -->
+		<link name="right_hull">
+			<pose>-0.48 0 0 0 0 0</pose>
+			<visual name="visual_right">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull_right_3.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<collision name="collision_right">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull_right_collision_3.stl</uri>
+					</mesh>
+				</geometry>
+			</collision>
+			<inertial>
+				<mass>69</mass>
+				<inertia>
+					<ixx>23.23</ixx>
+					<iyy>0.46</iyy>
+					<izz>23.23</izz>
+				</inertia>
+			</inertial>
+		</link>
+
+		<joint name="hull_joint" type="fixed">
+			<parent>right_hull</parent>
+			<child>left_hull</child>
+			<pose>-0.4572 0 0 0 0 0 </pose>
+		</joint>
+
+
+		<!-- Hydrodynamics plugin -->
+		<plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+			<fluid_density>1000</fluid_density>
+			<fluid_level>0.0</fluid_level>
+			<!-- <linear_drag>25.0</linear_drag>
+			<angular_drag>2.0</angular_drag> -->
+			<buoyancy name="collision_left">
+				<link_name>left_hull</link_name>
+				<pose>0 0 -0.1 0 0 0</pose> 
+				<geometry>
+					<box>
+						<size>0.2 2 0.2</size>
+					</box>
+				</geometry>
+			</buoyancy>
+			<wavefield>
+				<topic>/vrx/wavefield/parameters</topic>
+			</wavefield>
+		</plugin>
+
+		<plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+			<fluid_density>1000</fluid_density>
+			<fluid_level>0.0</fluid_level>
+			<!-- <linear_drag>25.0</linear_drag>
+			<angular_drag>2.0</angular_drag> -->
+			<buoyancy name="collision_right">
+				<link_name>right_hull</link_name>
+				<pose>0 0 -0.1 0 0 0</pose> 
+				<geometry>
+					<box>
+						<size>0.2 2 0.2</size>
+					</box>
+				</geometry>
+			</buoyancy>
+			<wavefield>
+				<topic>/vrx/wavefield/parameters</topic>
+			</wavefield>
+		</plugin>
+
+		<plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+			<link_name>left_hull</link_name>
+			<!-- Added mass -->
+			<xDotU>0.0</xDotU>
+			<yDotV>40</yDotV> <!-- 95.08-->
+			<nDotR>20</nDotR> <!-- 0.19-->
+			<!-- Linear and quadratic drag -->
+			<xU>0</xU>
+			<xUU>380</xUU>
+			<yV>0</yV>
+			<yVV>22</yVV> 
+			<zW>0</zW>
+			<zWW>300</zWW>
+			<kP>0</kP>
+			<mQ>0</mQ>
+			<nR>0</nR>
+			<nRR>400</nRR>
+			
+		</plugin>
+
+		<plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+			<link_name>right_hull</link_name>
+			<!-- Added mass -->
+			<xDotU>0.0</xDotU>
+			<yDotV>40</yDotV>
+			<nDotR>20</nDotR> 
+			<!-- Linear and quadratic drag -->
+			<xU>0</xU>
+			<xUU>380</xUU>
+			<yV>-0</yV>
+			<yVV>22</yVV> 
+			<zW>0</zW>
+			<zWW>300</zWW>
+			<kP>0</kP>
+			<mQ>0</mQ>
+			<nR>0</nR>
+			<nRR>400</nRR>
+		</plugin>
+
+
+		<!-- Thruster links -->
+		<link name="bl_thruster_link">
+			<pose>0.4672 0.84 -0.13 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0.2</mass>
+			</inertial>
+		</link>
+		<link name="br_thruster_link">
+			<pose>-0.4672 0.84 -0.13 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0.2</mass>
+			</inertial>
+		</link>
+
+		<!-- Propeller links -->
+		<link name="bl_propeller_link">
+			<pose>0.4672 0.84 -0.13 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0.04</mass>
+			</inertial>
+		</link>
+		<link name="br_propeller_link">
+			<pose>-0.4672 0.84 -0.13 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0.04</mass>
+			</inertial>
+		</link>
+
+		<!-- Thruster joints -->
+		<joint name="bl_thruster_joint" type="fixed">
+			<parent>left_hull</parent>
+			<child>bl_thruster_link</child>
+		</joint>
+		<joint name="br_thruster_joint" type="fixed">
+			<parent>right_hull</parent>
+			<child>br_thruster_link</child>
+		</joint>
+
+		<!-- Propeller joints -->
+		<joint name="bl_propeller_joint" type="revolute">
+			<parent>bl_thruster_link</parent>
+			<child>bl_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+		<joint name="br_propeller_joint" type="revolute">
+			<parent>br_thruster_link</parent>
+			<child>br_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+
+		<!-- Thruster plugins -->
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>bl_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.076</propeller_diameter>
+			<thrust_coefficient>0.01017</thrust_coefficient>
+            <topic>thrusters/back_left/thrust</topic>
+            <name>back_left</name>
+		</plugin>
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>br_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.076</propeller_diameter>
+			<thrust_coefficient>-0.01017</thrust_coefficient>
+            <topic>thrusters/back_right/thrust</topic>
+            <name>back_right</name>
+		</plugin>
+
+		<!-- Sensors -->
+		<!-- <link name="imu_link">
+			<inertial>
+				<pose>0 0 0 0 0 0</pose>
+				<mass>0.15</mass>
+				<inertia>
+					<ixx>0.00001</ixx>
+					<ixy>0</ixy>
+					<ixz>0</ixz>
+					<iyy>0.00002</iyy>
+					<iyz>0</iyz>
+					<izz>0.00002</izz>
+				</inertia>
+			</inertial>
+			<sensor name="imu_sensor" type="imu">
+				<pose>0 0 0 3.141593 0 0</pose>
+				<always_on>1</always_on>
+				<update_rate>1000.0</update_rate>
+			</sensor>
+		</link>
+		<joint name="imu_joint" type="revolute">
+			<child>imu_link</child>
+			<parent>base_link</parent>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<limit>
+					<lower>0</lower>
+					<upper>0</upper>
+					<effort>0</effort>
+					<velocity>0</velocity>
+				</limit>
+				<dynamics>
+					<damping>1.0</damping>
+				</dynamics>
+			</axis>
+		</joint> -->
+
+		<!-- Joint state and force plugins -->
+		<plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"></plugin>
+
+        <!-- unlock robot to the world (??) -->
+        <!-- <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+            <parent_link>wamv/base_link</parent_link>
+            <child_model>platform</child_model>
+            <child_link>dummy_upper</child_link>
+            <topic>/vrx/release</topic>
+            <suppress_child_warning>true</suppress_child_warning>
+        </plugin> -->
+
+        <!-- === TF === -->
+        <!-- Publish robot state information -->
+        <plugin filename="libgz-sim-pose-publisher-system.so" name="gz::sim::systems::PosePublisher">
+            <publish_link_pose>false</publish_link_pose>
+            <publish_sensor_pose>false</publish_sensor_pose>
+            <publish_collision_pose>false</publish_collision_pose>
+            <publish_visual_pose>false</publish_visual_pose>
+            <publish_nested_model_pose>true</publish_nested_model_pose>
+            <publish_model_pose>true</publish_model_pose>
+            <use_pose_vector_msg>true</use_pose_vector_msg>
+            <static_publisher>false</static_publisher>
+            <static_update_frequency>1</static_update_frequency>
+        </plugin>
+
+
+		<!-- The acoustic tracking scoring plugin -->
+		<!-- <plugin
+			filename="libPosePublisher.so"
+			name="vrx::PosePublisher">
+			<vehicle>flippy</vehicle>
+			<task_name>flippy_pose</task_name>
+
+			<release_topic>/vrx/release</release_topic>      
+	
+		</plugin> -->
+        
+
+	</model>
+
+</sdf>

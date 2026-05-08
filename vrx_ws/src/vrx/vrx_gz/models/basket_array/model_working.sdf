@@ -1,0 +1,714 @@
+
+<!-- EMM 1/29/2025, Oyster Basket Array SDF --> 
+
+<sdf version="1.6">
+  <model name="basket_array">
+    <static>false</static>
+    <self_collide>true</self_collide>
+
+    <!-- <link name="pole1">
+      <pose reference_to="basket_1_1">-0.5 0.7 0 1.57 0 0</pose>
+      <inertial>
+        <mass>6.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision1">
+        <geometry>
+          <cylinder>
+            <radius> 0.025 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="pole_visual1">
+        <geometry>
+          <cylinder>
+            <radius> 0.025 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.1 0.1 0.1 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision1">
+        <link_name>pole1</link_name>
+        <pose>0 0 -0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius> 0.02 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+
+
+
+
+    <link name="pole2">
+      <pose reference_to="pole1"> 3.2 0.7 0 1.57 0 0</pose>
+      <inertial>
+        <mass>6.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision2">
+        <geometry>
+          <cylinder>
+            <radius> 0.025 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="pole_visual2">
+        <geometry>
+          <cylinder>
+            <radius> 0.025 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.1 0.1 0.1 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision2">
+        <link_name>pole2</link_name>
+        <pose>0 0 -0.3 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius> 0.02 </radius>
+            <length> 2.0 </length>
+          </cylinder>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin> -->
+
+    <!-- <joint name="basket_1_1_basket_2_1_xjoint" type="revolute">
+      <parent>basket_1_1::basket_body</parent>
+      <child>basket_2_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <joint name="basket_1_1_basket_2_1_xjoint" type="revolute">
+      <parent>basket_1_1::basket_body</parent>
+      <child>basket_2_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint> -->
+
+
+
+
+
+    
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_1_1</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- <joint name="basket_1_1_basket_2_1_xjoint" type="revolute">
+      <parent>basket_1_1::basket_body</parent>
+      <child>basket_2_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_1_1_basket_2_1_yjoint" type="revolute">
+      <parent>basket_1_1::basket_body</parent>
+      <child>basket_2_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint> -->
+    <joint name="basket_1_1_basket_2_1_zjoint" type="revolute">
+      <parent>basket_1_1::basket_body</parent>
+      <child>basket_2_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_2_1</name>
+      <pose relative_to="basket_1_1"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <!-- <joint name="basket_2_1_basket_3_1_xjoint" type="revolute">
+      <parent>basket_2_1::basket_body</parent>
+      <child>basket_3_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_2_1_basket_3_1_yjoint" type="revolute">
+      <parent>basket_2_1::basket_body</parent>
+      <child>basket_3_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint> -->
+    <joint name="basket_2_1_basket_3_1_joint" type="revolute">
+      <parent>basket_2_1::basket_body</parent>
+      <child>basket_3_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_3_1</name>
+      <pose relative_to="basket_2_1"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <!-- <joint name="basket_3_1_basket_4_1_xjoint" type="revolute">
+      <parent>basket_3_1::basket_body</parent>
+      <child>basket_4_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_3_1_basket_4_1_yjoint" type="revolute">
+      <parent>basket_3_1::basket_body</parent>
+      <child>basket_4_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint> -->
+    <joint name="basket_3_1_basket_4_1_zjoint" type="revolute">
+      <parent>basket_3_1::basket_body</parent>
+      <child>basket_4_1::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_4_1</name>
+      <pose relative_to="basket_3_1"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+
+
+
+    <!-- <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_1_2</name>
+      <pose relative_to="basket_1_1"> 0 0.7 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_1_2_basket_2_2_xjoint" type="revolute">
+      <parent>basket_1_2::basket_body</parent>
+      <child>basket_2_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_1_2_basket_2_2_yjoint" type="revolute">
+      <parent>basket_1_2::basket_body</parent>
+      <child>basket_2_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_1_2_basket_2_2_zjoint" type="revolute">
+      <parent>basket_1_2::basket_body</parent>
+      <child>basket_2_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_2_2</name>
+      <pose relative_to="basket_1_2"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_2_2_basket_3_2_xjoint" type="revolute">
+      <parent>basket_2_2::basket_body</parent>
+      <child>basket_3_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_2_2_basket_3_2_yjoint" type="revolute">
+      <parent>basket_2_2::basket_body</parent>
+      <child>basket_3_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_2_2_basket_3_2_zjoint" type="revolute">
+      <parent>basket_2_2::basket_body</parent>
+      <child>basket_3_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_3_2</name>
+      <pose relative_to="basket_2_2"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_3_2_basket_4_2_xjoint" type="revolute">
+      <parent>basket_3_2::basket_body</parent>
+      <child>basket_4_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_3_2_basket_4_2_yjoint" type="revolute">
+      <parent>basket_3_2::basket_body</parent>
+      <child>basket_4_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_3_2_basket_4_2_zjoint" type="revolute">
+      <parent>basket_3_2::basket_body</parent>
+      <child>basket_4_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_4_2</name>
+      <pose relative_to="basket_3_2"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+
+
+
+
+
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_1_3</name>
+      <pose relative_to="basket_1_2"> 0 0.7 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_1_3_basket_2_3_xjoint" type="revolute">
+      <parent>basket_1_3::basket_body</parent>
+      <child>basket_2_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_1_3_basket_2_3_yjoint" type="revolute">
+      <parent>basket_1_3::basket_body</parent>
+      <child>basket_2_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_1_3_basket_2_3_zjoint" type="revolute">
+      <parent>basket_1_3::basket_body</parent>
+      <child>basket_2_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_2_3</name>
+      <pose relative_to="basket_1_3"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_2_3_basket_3_3_xjoint" type="revolute">
+      <parent>basket_2_3::basket_body</parent>
+      <child>basket_3_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_2_3_basket_3_3_yjoint" type="revolute">
+      <parent>basket_2_3::basket_body</parent>
+      <child>basket_3_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_2_3_basket_3_3_zjoint" type="revolute">
+      <parent>basket_2_3::basket_body</parent>
+      <child>basket_3_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_3_3</name>
+      <pose relative_to="basket_2_3"> 0.9 0 0 0 0 0</pose>
+    </include>
+
+    <joint name="basket_3_3_basket_4_3_xjoint" type="revolute">
+      <parent>basket_3_3::basket_body</parent>
+      <child>basket_4_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_3_3_basket_4_3_yjoint" type="revolute">
+      <parent>basket_3_3::basket_body</parent>
+      <child>basket_4_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket_3_3_basket_4_3_zjoint" type="revolute">
+      <parent>basket_3_3::basket_body</parent>
+      <child>basket_4_3::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 0 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_4_3</name>
+      <pose relative_to="basket_3_3"> 0.9 0 0 0 0 0</pose>
+    </include> -->
+
+
+
+  </model>
+</sdf>

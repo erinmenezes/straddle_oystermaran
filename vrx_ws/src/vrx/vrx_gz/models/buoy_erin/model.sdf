@@ -1,0 +1,86 @@
+
+<!-- EMM 1/29/2025, Oyster Basket SDF --> 
+
+<sdf version="1.7">
+  <model name="buoy_erin">
+    <static>false</static>
+
+    <!-- Basket Body -->
+    <link name="buoy_body">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>5</mass>
+        <inertia>
+          <ixx>0.2</ixx>
+          <iyy>0.2</iyy>
+          <izz>0.2</izz>
+        </inertia>
+      </inertial>
+      <!-- <collision name="collision_buoy">
+        <geometry>
+          <sphere>
+            <radius>0.2</radius>
+          </sphere>
+        </geometry>
+      </collision> -->
+      <visual name="buoy_visual">
+        <geometry>
+          <sphere>
+            <radius>0.13</radius>
+          </sphere>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <!-- <linear_drag>2.0</linear_drag>    
+      <angular_drag>2.0</angular_drag> -->
+      <buoyancy name="collision_buoy">
+        <link_name>buoy_body</link_name>
+        <pose>0 0 -0.05 0 0 0</pose> 
+        <geometry>
+          <sphere>
+            <radius>0.13</radius>
+          </sphere>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+        <link_name>buoy_body</link_name>
+        <!-- Added mass -->
+        <xDotU>4.3</xDotU>
+        <yDotV>-2</yDotV>
+        <nDotR>0.34</nDotR>
+        <!-- Linear and quadratic drag -->
+        <xU>0</xU>
+        <xUU>15</xUU>
+        <yV>8</yV>
+        <yVV>40</yVV>
+        <zW>0</zW>
+        <zWW>60</zWW>
+        <kP>0</kP>
+        <mQ>0</mQ>
+        <nR>0</nR>
+        <nRR>30</nRR>
+    </plugin>
+
+    <plugin filename="libCurrent.so" name="vrx::Current">
+			<link_name>buoy_body</link_name>
+			<xCurrent>0</xCurrent>
+			<yCurrent>10</yCurrent> <!-- has to be like x10 of boat current --> 
+    </plugin>
+
+  </model>
+</sdf>

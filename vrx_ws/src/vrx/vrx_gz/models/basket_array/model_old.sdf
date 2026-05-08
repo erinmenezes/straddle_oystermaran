@@ -1,0 +1,75 @@
+
+<!-- EMM 1/29/2025, Oyster Basket Array SDF --> 
+
+
+<sdf version="1.6">
+  <model name="basket_array">
+    <static>false</static>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_1</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_2</name>
+      <pose>0.9 0 0 0 0 0</pose>
+    </include>
+
+
+    <!-- <joint name="basket1_basket2_joint" type="revolute">
+      <parent>basket_1</parent>
+      <child>basket_2</child>
+      <pose>0.45 0 0.05 0 0 0</pose>  Centered on the 0.1x0.6 face
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+      </axis>
+    </joint> -->
+
+    <!-- <joint name="basket1_basket2_joint" type="revolute">
+      <axis xyz="0 0 1"/> 
+       <limit lower="${-pi}" upper="${pi}" effort="10" velocity="10"/> 
+      <origin xyz="${position}" rpy="${orientation}"/> 
+      <parent link="basket_1"/>
+      <child link="basket_2"/>
+      <pose>0.45 0 0.05 0 0 0</pose>
+    </joint> -->
+
+    <!-- <joint name='basket1_basket2_joint' type='revolute'>
+      <pose relative_to='__model__'>0.425 0 0 0 0 0</pose>
+      <parent>basket_1::basket_body</parent>
+      <child>basket_2::basket_body</child>
+      <axis>
+        <xyz expressed_in='__model__'>0 0 1</xyz>
+        <limit>
+          <lower>-1.79769e+308</lower>   
+          <upper>1.79769e+308</upper>   
+        </limit>
+      </axis> 
+    </joint> -->
+
+    <joint name="basket1_basket2_joint" type="revolute">
+      <parent>basket_1::basket_body</parent>
+      <child>basket_2::basket_body</child>
+      <pose>0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <!-- <dynamics>
+          <friction>0.05</friction>
+          <damping>0.05</damping>
+        </dynamics> -->
+      </axis>  
+    </joint>
+
+  </model>
+</sdf>

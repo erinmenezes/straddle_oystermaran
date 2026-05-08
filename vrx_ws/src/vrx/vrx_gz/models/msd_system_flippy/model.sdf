@@ -1,0 +1,125 @@
+
+
+
+<?xml version="1.0" ?>
+<sdf version="1.7">
+    <model name="msd_flippy">
+		<static>false</static>
+    	<self_collide>true</self_collide>
+
+		<include>
+			<name>floor</name>
+			<pose>0 0 -2 0 0 0</pose>
+			<uri>model://ocean_floor</uri>    
+		</include>
+
+		<include>
+			<name>left_wall</name>
+			<pose>0 0 0 0 0 0</pose>
+			<uri>model://wall</uri>    
+		</include>
+
+		<include>
+			<name>right_wall</name>
+			<pose>4.5 0 0 0 0 0</pose> 
+			<uri>model://wall</uri>    
+		</include>
+
+		<include>
+			<name>flippy</name>
+			<pose>2.25 0 0 0 0 3.1415</pose>
+			<uri>model://flippy</uri>    
+		</include>
+
+		<include>
+			<name>left_left_pole</name>
+			<pose> 0.65 0 -0.1 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		<include>
+			<name>left_right_pole</name>
+			<pose> 1.35 0 -0.1 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+
+		<include>
+			<name>right_left_pole</name>
+			<pose> 3.15 0 -0.1 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		<include>
+			<name>right_right_pole</name>
+			<pose> 3.85 0 -0.1 0 1.57 0</pose>
+			<uri>model://rope_pole_noB</uri>    
+		</include>
+
+		
+
+		<joint name="left_wall_pole" type="ball">
+            <child>left_wall::wall_link</child>
+            <parent>left_left_pole::pole</parent>
+            <pose>0.375 0 0 0 0 0</pose>  
+        </joint>
+
+         <joint name="left_poles" type="prismatic">
+            <child>left_left_pole::pole</child>
+            <parent>left_right_pole::pole</parent>
+            <pose>0 0 0.35 0 0 0</pose>  
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                    <lower>-0.5</lower>
+                    <upper>0.5</upper>
+                </limit>
+                <dynamics>
+                    <spring_reference> 0 </spring_reference>
+                    <spring_stiffness> 160 </spring_stiffness>
+                </dynamics>
+            </axis>
+        </joint>
+
+        <joint name="left_flippy_pole" type="ball">
+            <child>left_right_pole::pole</child>
+            <parent>flippy::left_hull</parent>
+            <pose>0 0 0.275 0 0 0</pose>  
+        </joint>
+
+
+		<joint name="right_basket_pole" type="ball">
+            <child>flippy::right_hull</child>
+            <parent>right_left_pole::pole</parent>
+            <pose>-0.175 0 0 0 0 0</pose>  
+        </joint>
+
+		<joint name="right_poles" type="prismatic">
+            <child>right_left_pole::pole</child>
+            <parent>right_right_pole::pole</parent>
+            <pose>0 0 0.35 0 0 0</pose>  
+            <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                    <lower>-0.5</lower>
+                    <upper>0.5</upper>
+                </limit>
+                <dynamics>
+                    <spring_reference> 0 </spring_reference>
+                    <spring_stiffness> 160 </spring_stiffness>
+                </dynamics>
+            </axis>
+        </joint>
+
+		<joint name="right_wall_pole" type="ball">
+            <child>right_right_pole::pole</child>
+            <parent>right_wall::wall_link</parent>
+            <pose> 0 0 0.375 0 0 0</pose>  
+        </joint>
+
+        
+
+	
+	
+	</model>
+</sdf>

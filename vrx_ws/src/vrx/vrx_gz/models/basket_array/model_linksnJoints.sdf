@@ -1,0 +1,393 @@
+
+<!-- EMM 1/29/2025, Oyster Basket Array SDF --> 
+
+<sdf version="1.6">
+  <model name="basket_array">
+    <static>false</static>
+    <self_collide>true</self_collide>
+
+    <!-- <link name="basket_1">
+      <self_collide>true</self_collide>
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>4.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision_outer_1">
+        <max_contacts>10</max_contacts>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="basket_visual_1">
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision_outer_1">
+        <link_name>basket_1</link_name>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.05</size>
+          </box>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <joint name="basket1_basket2_xjoint" type="revolute">
+      <parent>basket_1</parent>
+      <child>basket_2</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket1_basket2_yjoint" type="revolute">
+      <parent>basket_1</parent>
+      <child>basket_2</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket1_basket2_zjoint" type="revolute">
+      <parent>basket_1</parent>
+      <child>basket_2</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <link name="basket_2">
+      <self_collide>true</self_collide>
+      <pose>0.9 0 0 0 0 0</pose>
+      <inertial>
+        <mass>4.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision_outer_2">
+        <max_contacts>10</max_contacts>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="basket_visual_2">
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision_outer_2">
+        <link_name>basket_2</link_name>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.05</size>
+          </box>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <joint name="basket2_basket3_xjoint" type="revolute">
+      <parent>basket_2</parent>
+      <child>basket_3</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket2_basket3_yjoint" type="revolute">
+      <parent>basket_2</parent>
+      <child>basket_3</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket2_basket3_zjoint" type="revolute">
+      <parent>basket_2</parent>
+      <child>basket_3</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+
+    <link name="basket_3">
+      <self_collide>true</self_collide>
+      <pose>1.8 0 0 0 0 0</pose>
+      <inertial>
+        <mass>4.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision_outer_3">
+        <max_contacts>10</max_contacts>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="basket_visual_3">
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision_outer_3">
+        <link_name>basket_3</link_name>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.05</size>
+          </box>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin> -->
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_1</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://oyster_basket</uri>
+      <name>basket_2</name>
+      <pose>0.9 0 0 0 0 0</pose>
+    </include>
+
+    <!-- <joint name="basket1_basket2_joint" type="ball">
+      <parent>basket_1::basket_body</parent>
+      <child>basket_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+    </joint> -->
+
+    <joint name="basket1_basket2_xjoint" type="revolute">
+      <parent>basket_1::basket_body</parent>
+      <child>basket_2::basket_body</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 200 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    
+    <!-- <joint name="basket3_basket4_yjoint" type="revolute">
+      <parent>basket_3</parent>
+      <child>basket_4</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint>
+    <joint name="basket3_basket4_zjoint" type="revolute">
+      <parent>basket_3</parent>
+      <child>basket_4</child>
+      <pose>-0.45 0 0 0 0 0</pose>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.57</lower>
+          <upper>1.57</upper>
+        </limit>
+        <dynamics>
+          <spring_reference> 0 </spring_reference>
+          <spring_stiffness> 100 </spring_stiffness>
+          <damping> 10 </damping>
+        </dynamics>
+      </axis>  
+    </joint> -->
+
+    <!-- <link name="basket_4">
+      <self_collide>true</self_collide>
+      <pose>2.7 0 0 0 0 0</pose>
+      <inertial>
+        <mass>4.0</mass>
+        <inertia>
+          <ixx>0.01</ixx>
+          <iyy>0.01</iyy>
+          <izz>0.01</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision_outer_4">
+        <max_contacts>10</max_contacts>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="basket_visual_4">
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <linear_drag>25.0</linear_drag>
+      <angular_drag>2.0</angular_drag>
+      <buoyancy name="collision_outer_4">
+        <link_name>basket_4</link_name>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.85 0.6 0.05</size>
+          </box>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin> -->
+
+  </model>
+</sdf>

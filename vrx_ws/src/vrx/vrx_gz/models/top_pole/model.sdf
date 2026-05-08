@@ -1,0 +1,64 @@
+
+<!-- EMM  --> 
+
+<sdf version="1.7">
+  <model name="top_pole">
+    <static>true</static>
+
+    <link name="pole_top_link">
+      <pose>0 0 0 1.57 0 0</pose>
+      <inertial>
+          <mass> 20 </mass>
+          <inertia>
+            <ixx>1000</ixx>
+            <iyy>1000</iyy>
+            <izz>1000</izz>
+          </inertia>
+      </inertial>
+      <collision name="collision_top">
+          <geometry>
+          <cylinder>
+              <radius> 0.02 </radius>
+              <length> 0.7 </length>
+          </cylinder>
+          </geometry>
+      </collision>
+      <visual name="pole_visual_top">
+          <geometry>
+          <cylinder>
+              <radius> 0.02 </radius>
+              <length> 0.7 </length>
+          </cylinder>
+          </geometry>
+          <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.1 0.1 0.1 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+          </material>
+      </visual>
+    </link>
+
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+        <fluid_density>1000</fluid_density>
+        <fluid_level>0.0</fluid_level>
+        <linear_drag>25.0</linear_drag>
+        <angular_drag>2.0</angular_drag>
+        <buoyancy name="collision_top">
+            <link_name>pole_top_link</link_name>
+            <pose>0 0 0 0 0 0</pose>
+            <geometry>
+            <cylinder>
+                <radius> 0.01 </radius> <!-- 0.01, 0.7-->
+                <length>  7 </length> 
+            </cylinder>
+            </geometry>
+        </buoyancy>
+        <wavefield>
+            <topic>/vrx/wavefield/parameters</topic>
+        </wavefield>
+    </plugin>
+      
+
+  </model>
+</sdf>

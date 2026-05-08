@@ -1,0 +1,48 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+	<model name='basket'>
+
+		<plugin filename="gz-waves1-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+		</plugin>
+
+		<link name="base_link">
+			<visual name="visual">
+				<pose>0 0 0 1.5708 0 0</pose>
+				<geometry>
+					<mesh>
+						<uri>model://basket/meshes/basket.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+            <!--
+			<collision name="collision">
+				<pose>0 0 0 1.5708 0 0</pose>
+				<geometry>
+					<mesh>
+						<uri>model://basket/meshes/basket_collision.stl</uri>
+					</mesh>
+				</geometry>
+			</collision>
+            -->
+            <collision name="collision">
+                <geometry>
+                    <box>
+                        <size>0.6 0.8 0.1</size>
+                    </box>
+                </geometry>
+            </collision>
+            <inertial>
+                <mass>24</mass>
+                <inertia>
+                    <ixx>0.148</ixx>
+                    <ixy>0.0</ixy>
+                    <ixz>0.0</ixz>
+                    <iyy>0.092</iyy>
+                    <iyz>0.0</iyz>
+                    <izz>0.2</izz>
+                </inertia>
+            </inertial>
+        </link>
+
+    </model>
+</sdf>

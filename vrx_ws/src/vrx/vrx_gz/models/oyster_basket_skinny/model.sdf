@@ -1,0 +1,102 @@
+
+
+<sdf version="1.7">
+  <model name="oyster_basket_skinny">
+    <static>false</static>
+
+    <link name="basket_body">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>8.6</mass>
+        <inertia>
+          <ixx>0.265</ixx>
+          <iyy>0.525</iyy>
+          <izz>0.776</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision_outer">
+        <geometry>
+          <box>
+            <size>0.85 0.55 0.1</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.001</mu>
+              <mu2>0.001</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="basket_visual">
+        <geometry>
+          <box>
+            <size>0.85 0.55 0.1</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <spectral>0.4 0.4 0.4 1</spectral>
+          <emissive>0.1 0.1 0.1 1</emissive>
+        </material>
+      </visual>
+    </link>
+
+    <plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+      <fluid_density>1000</fluid_density>
+      <fluid_level>0.0</fluid_level>
+      <buoyancy name="collision_outer">
+        <link_name>basket_body</link_name>
+        <pose>0 0 -0.05 0 0 0</pose> 
+        <geometry>
+          <box>
+            <size>0.85 0.55 0.1</size>
+          </box>
+        </geometry>
+      </buoyancy>
+      <wavefield>
+        <topic>/vrx/wavefield/parameters</topic>
+      </wavefield>
+    </plugin>
+
+    <plugin filename="libSimpleHydrodynamics.so" name="vrx::SimpleHydrodynamics">
+        <link_name>basket_body</link_name>
+        <xDotU>4.3</xDotU>
+        <yDotV>-2</yDotV>
+        <nDotR>0.34</nDotR>
+        <xU>0</xU>
+        <xUU>15</xUU>
+        <yV>8</yV>
+        <yVV>40</yVV> 
+        <zW>0</zW>
+        <zWW>60</zWW>
+        <kP>0</kP>
+        <mQ>0</mQ>
+        <nR>0</nR>
+        <nRR>30</nRR>
+    </plugin>
+
+    <plugin filename="libCurrent.so" name="vrx::Current">
+			<link_name>basket_body</link_name>
+			<xCurrent>0</xCurrent>
+			<yCurrent>5</yCurrent> <!-- has to be like x10 of boat current --> 
+    </plugin>
+
+  
+
+    <plugin filename="libgz-sim-pose-publisher-system.so" name="gz::sim::systems::PosePublisher">
+        <publish_link_pose>false</publish_link_pose>
+        <publish_sensor_pose>false</publish_sensor_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_nested_model_pose>true</publish_nested_model_pose>
+        <publish_model_pose>true</publish_model_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>false</static_publisher>
+        <static_update_frequency>1</static_update_frequency>
+    </plugin>
+
+  </model>
+</sdf>

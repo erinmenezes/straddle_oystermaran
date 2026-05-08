@@ -1,0 +1,363 @@
+
+
+
+<?xml version="1.0" ?>
+<sdf version="1.7">
+    <model name="flippy">
+		<!-- <enable_wind>true</enable_wind> -->
+
+		<!-- Hull link -->
+		<link name="base_link">
+			<pose>0 0 0 0 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<collision name="collision">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/hull_collision.stl</uri>
+					</mesh>
+				</geometry>
+			</collision>
+			<inertial>
+				<mass>50</mass>
+				<inertia>
+					<ixx>20</ixx>
+					<iyy>7</iyy>
+					<izz>26</izz>
+				</inertia>
+			</inertial>
+		</link>
+
+		<!-- Thruster links -->
+		<link name="fl_thruster_link">
+			<pose>0.50 -0.61 -0.09 1.570796 0 1.570796</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0</mass>
+			</inertial>
+		</link>
+		<link name="fr_thruster_link">
+			<pose>-0.50 -0.61 -0.09 1.570796 0 -1.570796</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0</mass>
+			</inertial>
+		</link>
+		<link name="bl_thruster_link">
+			<pose>0.51 0.84 -0.08 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0</mass>
+			</inertial>
+		</link>
+		<link name="br_thruster_link">
+			<pose>-0.51 0.84 -0.08 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/t_200.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>0</mass>
+			</inertial>
+		</link>
+
+		<!-- Propeller links -->
+		<link name="fl_propeller_link">
+			<pose>0.50 -0.61 -0.09 1.570796 0 1.570796</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>1</mass>
+			</inertial>
+		</link>
+		<link name="fr_propeller_link">
+			<pose>-0.50 -0.61 -0.09 1.570796 0 -1.570796</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>1</mass>
+			</inertial>
+		</link>
+		<link name="bl_propeller_link">
+			<pose>0.51 0.84 -0.08 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>1</mass>
+			</inertial>
+		</link>
+		<link name="br_propeller_link">
+			<pose>-0.51 0.84 -0.08 1.570796 0 0</pose>
+			<visual name="visual">
+				<geometry>
+					<mesh>
+						<uri>model://flippy/meshes/propeller.dae</uri>
+					</mesh>
+				</geometry>
+			</visual>
+			<inertial>
+				<mass>1</mass>
+			</inertial>
+		</link>
+
+		<!-- Thruster joints -->
+		<joint name="fl_thruster_joint" type="fixed">
+			<parent>base_link</parent>
+			<child>fl_thruster_link</child>
+		</joint>
+		<joint name="fr_thruster_joint" type="fixed">
+			<parent>base_link</parent>
+			<child>fr_thruster_link</child>
+		</joint>
+		<joint name="bl_thruster_joint" type="fixed">
+			<parent>base_link</parent>
+			<child>bl_thruster_link</child>
+		</joint>
+		<joint name="br_thruster_joint" type="fixed">
+			<parent>base_link</parent>
+			<child>br_thruster_link</child>
+		</joint>
+
+		<!-- Propeller joints -->
+		<joint name="fl_propeller_joint" type="revolute">
+			<parent>fl_thruster_link</parent>
+			<child>fl_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+		<joint name="fr_propeller_joint" type="revolute">
+			<parent>fr_thruster_link</parent>
+			<child>fr_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+		<joint name="bl_propeller_joint" type="revolute">
+			<parent>bl_thruster_link</parent>
+			<child>bl_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+		<joint name="br_propeller_joint" type="revolute">
+			<parent>br_thruster_link</parent>
+			<child>br_propeller_link</child>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<dynamics>
+					<damping>0.1</damping>
+				</dynamics>
+				<limit>
+					<lower>-1e+16</lower>
+					<upper>1e+16</upper>
+				</limit>
+			</axis>
+		</joint>
+
+		<!-- Thruster plugins -->
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>fl_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.1</propeller_diameter>
+			<thrust_coefficient>0.001</thrust_coefficient>
+            <!-- <velocity_control>true</velocity_control> ?? -->
+            <!-- max total thrust / 2 -->
+            <!-- <max_thrust_cmd>2353.53383667818</max_thrust_cmd> -->
+            <topic>thrusters/front_left/thrust</topic>
+            <!-- Not used by Gazebo but used to run the bridge easily -->
+            <name>front_left</name>
+		</plugin>
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>fr_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.1</propeller_diameter>
+			<thrust_coefficient>0.001</thrust_coefficient>
+            <!-- <velocity_control>true</velocity_control> ?? -->
+            <!-- max total thrust / 2 -->
+            <!-- <max_thrust_cmd>2353.53383667818</max_thrust_cmd> -->
+            <topic>thrusters/front_right/thrust</topic>
+            <!-- Not used by Gazebo but used to run the bridge easily -->
+            <name>front_right</name>
+		</plugin>
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>bl_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.1</propeller_diameter>
+			<thrust_coefficient>0.001</thrust_coefficient>
+            <!-- <velocity_control>true</velocity_control> ?? -->
+            <!-- max total thrust / 2 -->
+            <!-- <max_thrust_cmd>2353.53383667818</max_thrust_cmd> -->
+            <topic>thrusters/back_left/thrust</topic>
+            <!-- Not used by Gazebo but used to run the bridge easily -->
+            <name>back_left</name>
+		</plugin>
+		<plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster">
+			<namespace>flippy</namespace>
+			<joint_name>br_propeller_joint</joint_name>
+			<fluid_density>1000</fluid_density>
+			<propeller_diameter>0.1</propeller_diameter>
+			<thrust_coefficient>-0.001</thrust_coefficient>
+            <!-- <velocity_control>true</velocity_control> ?? -->
+            <!-- max total thrust / 2 -->
+            <!-- <max_thrust_cmd>2353.53383667818</max_thrust_cmd> -->
+            <topic>thrusters/back_left/thrust</topic>
+            <!-- Not used by Gazebo but used to run the bridge easily -->
+            <name>back_right</name>
+		</plugin>
+
+		<!-- Sensors -->
+		<link name="imu_link">
+			<inertial>
+				<pose>0 0 0 0 0 0</pose>
+				<mass>0.15</mass>
+				<inertia>
+					<ixx>0.00001</ixx>
+					<ixy>0</ixy>
+					<ixz>0</ixz>
+					<iyy>0.00002</iyy>
+					<iyz>0</iyz>
+					<izz>0.00002</izz>
+				</inertia>
+			</inertial>
+			<sensor name="imu_sensor" type="imu">
+				<pose>0 0 0 3.141593 0 0</pose>
+				<always_on>1</always_on>
+				<update_rate>1000.0</update_rate>
+			</sensor>
+		</link>
+		<joint name="imu_joint" type="revolute">
+			<child>imu_link</child>
+			<parent>base_link</parent>
+			<axis>
+				<xyz>0 0 1</xyz>
+				<limit>
+					<lower>0</lower>
+					<upper>0</upper>
+					<effort>0</effort>
+					<velocity>0</velocity>
+				</limit>
+				<dynamics>
+					<damping>1.0</damping>
+				</dynamics>
+			</axis>
+		</joint>
+
+		<!-- Joint state and force plugins -->
+		<plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"></plugin>
+
+		<!-- Hydrodynamics plugin -->
+		<plugin name="vrx::PolyhedraBuoyancyDrag"
+            filename="libPolyhedraBuoyancyDrag.so">
+			<fluid_density>1000</fluid_density>
+			<fluid_level>0.0</fluid_level>
+			<linear_drag>25.0</linear_drag>
+			<angular_drag>2.0</angular_drag>
+			<buoyancy name="collision">
+				<link_name>base_link</link_name>
+				<pose>0 0 0 0 0 0</pose> 
+				<geometry>
+					<box>
+						<size>0.3 2 0.3</size>
+					</box>
+				</geometry>
+			</buoyancy>
+			<wavefield>
+				<topic>/vrx/wavefield/parameters</topic>
+			</wavefield>
+		</plugin>
+
+
+        <!-- unlock robot to the world (??) -->
+        <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+            <parent_link>wamv/base_link</parent_link>
+            <child_model>platform</child_model>
+            <child_link>dummy_upper</child_link>
+            <topic>/vrx/release</topic>
+            <suppress_child_warning>true</suppress_child_warning>
+        </plugin>
+
+        <!-- === TF === -->
+        <!-- Publish robot state information -->
+        <plugin filename="libgz-sim-pose-publisher-system.so" name="gz::sim::systems::PosePublisher">
+            <publish_link_pose>false</publish_link_pose>
+            <publish_sensor_pose>true</publish_sensor_pose>
+            <publish_collision_pose>false</publish_collision_pose>
+            <publish_visual_pose>false</publish_visual_pose>
+            <publish_nested_model_pose>false</publish_nested_model_pose>
+            <publish_model_pose>false</publish_model_pose>
+            <use_pose_vector_msg>true</use_pose_vector_msg>
+            <static_publisher>false</static_publisher>
+            <static_update_frequency>1</static_update_frequency>
+        </plugin>
+        
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"></plugin>
+
+	</model>
+
+</sdf>
