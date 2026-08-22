@@ -1,44 +1,48 @@
-STRADDLE: Safe TrajectoRies for an Autonomous vehicle in crowDed Dynamic Littoral Environments 
+# STRADDLE: Safe TrajectoRies for an Autonomous vehicle in crowDed Dynamic Littoral Environments
 
+This repo contains code in Erin Menezes's Master's Thesis (Sept. 2024 - May 2026). 
 
-This repo contains code in Erin Menezes's Master's Thesis (Sept. 2024 - May 2026). The documentation here is in progress. 
+**Link to thesis coming soon.** There are lot more details in the thesis :) 
 
-<!--link to thesis
-#link to documentation? -->
+This repository contains the relevant folders and files from the `oyster_sim` project in the MIT Oystermaran Enterprise (private): https://github.mit.edu/OysterMaran/oyster_sim. Contact Andrew Bennett (abennett@mit.edu) to be added.
 
-This repo contains the relevant folders and files from the oyster_sim repo in the MIT Oystermaran Entreprise hosted at the private github here: https://github.mit.edu/OysterMaran/oyster_sim. Contact Andrew Bennett (abennett@mit.edu) to be added. 
-
-
-
-
-
-Instructions for Use (coming soon): 
-To run sim
-colcon build --merge-install (before running code for first time and after updating code)
-source install/setup.bash (in all terminals)
-ros2 launch vrx_gz flippy.launch.py (launches the world)
-ros2 run planner basket_path 
-ros2 run control pos_pid 
-
-
-
-Planner: 
-- i was only using basketPath.py --> basket_path node, takes in basket array and flippy pose, baskets are reported in basket array as 
-
-
-models
-worlds
-teleop, launch file and config
-
-To run Skippy
-- comms folder deals with video, tag publisher and mqtt publishing. there is a tester file in there too
-
-Run sydney regatta: ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
-teleop for remote control: ros2 launch vrx_gz usv_joy_teleop.py (https://github.com/osrf/vrx/wiki/teleop_tutorial)
+## Summary
+Two controllers (`MPC` and `PID`) were evaluated on two testing platforms: Gazebo (sim) and Skippy (miniature catamaran, sometimes referred to as `miniFlippy` in the code).
 
 
 
 
-Created by:
-Erin Menezes
-Last Updated: May 7, 2026
+## Quicklinks
+- How to run: [docs/RUNNING.md](docs/RUNNING.md)
+- Repo structure: [docs/STRUCTURE.md](docs/STRUCTURE.md)
+
+## Prerequisites
+- ROS2 Humble
+- Gazebo Garden
+
+## Quick start (Sim)
+
+1. Build the workspace (first time and after code updates):
+
+```bash
+colcon build --merge-install
+```
+
+2. Source the install setup in every new terminal:
+
+```bash
+source install/setup.bash
+```
+
+3. Example: launch the Gazebo world and run planner/control nodes
+
+```bash
+ros2 launch vrx_gz flippy.launch.py
+ros2 run planner basket_path
+ros2 run control pos_pid
+```
+
+
+Maintained by Erin Menezes
+
+Created: Sept 2024 - Last updated: Aug 2026
