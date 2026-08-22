@@ -1,8 +1,8 @@
 # STRADDLE: Safe TrajectoRies for an Autonomous vehicle in crowDed Dynamic Littoral Environments
 
-This repo contains code in Erin Menezes's Master's Thesis (Sept. 2024 - May 2026). 
+This repo contains code in Erin Menezes's Master's Thesis (Sept. 2024 - May 2026). It is a continuation of the Oystermaran project at MIT Sea Grant (<https://seagrant.mit.edu/oystermaran/>). It develops two testing platforms for autonomy development for the Oystermaran without relying on the actual vehicle being "test-ready". This allows for parallel work on hardware and software. Basic control autonomy is developed and tested on these two platforms to demonstrate usage of testing platforms and extend the project's autonomy stack. 
 
-**Link to thesis coming soon.** There are lot more details in the thesis :) 
+**Link to thesis in MIT DSpace coming soon.**
 
 This repository contains the relevant folders and files from the `oyster_sim` project in the MIT Oystermaran Enterprise (private): https://github.mit.edu/OysterMaran/oyster_sim. Contact Andrew Bennett (abennett@mit.edu) to be added.
 
