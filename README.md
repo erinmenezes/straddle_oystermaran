@@ -9,8 +9,10 @@ This repository contains the relevant folders and files from the `oyster_sim` pr
 ## Summary
 Two controllers (`MPC` and `PID`) were evaluated on two testing platforms: Gazebo (sim) and Skippy (miniature catamaran, sometimes referred to as `miniFlippy` in the code).
 
+<img src="docs/docsImages/flippyinBaskets.png" alt="FlippyInSim" width="200">
+<img src="docs/docsImages/imageboatNBaskets_Tank.png" alt="Skippy" width="500">
 
-
+<img src="docs/docsImages/architecture.png" alt="Architecture" width="100%">
 
 ## Quicklinks
 - How to run: [docs/RUNNING.md](docs/RUNNING.md)
