@@ -20,6 +20,19 @@ from geometry_msgs.msg import PoseStamped, PoseArray
 
 
 class BasketPath(Node):
+    '''
+        BasketPath generates reference path for the robot to follow based on the positions of the baskets in the environment. It subscribes to the following topics:
+            - /model/basket_array/pose: Provides the world position and orientation of the entire basket array.
+            - /model/basket_array/model/basket_X_Y/pose: Provides the local position and orientation of each individual basket in the array, where X is the row number and Y is the column number.
+            - /model/flippy/pose: Provides the current pose of the robot (Flippy) in the world frame.
+
+        The node processes the basket positions to compute their world frame coordinates, generates a path that includes subpoints along the approach to each basket, and publishes this path to the following topics:
+            - /reference_path: A Path message containing the sequence of poses for the robot to follow.
+            - /reference_pose: A TFMessage containing the current target pose for the robot to aim for, which is updated as the robot reaches each point in the path.
+            - /basket_positions: A PoseArray message containing the world positions of all the baskets for visualization purposes.
+
+        The node also includes logic to determine when the robot has reached a target point and to switch to the next point in the path accordingly. The implementation takes into account the orientation of the basket array to correctly transform local basket positions to world coordinates.
+    '''
     def __init__(self):
 
         super().__init__('basket_path')
@@ -30,53 +43,45 @@ class BasketPath(Node):
             depth=10
         )
 
+        ## Parameters
         self.declare_parameter('num_baskets', 6)
         self.num_baskets = int(self.get_parameter('num_baskets').value)
         self.declare_parameter('num_basket_rows', 6)
         self.num_basket_rows = self.get_parameter('num_basket_rows').get_parameter_value().integer_value
         self.declare_parameter('num_basket_cols', 3)
         self.num_basket_cols = self.get_parameter('num_basket_cols').get_parameter_value().integer_value
-        self.declare_parameter('skippy', False)
+        self.declare_parameter('skippy', False) # if true, use shorter subpoint spacing for skippy
         self.isSkippy = self.get_parameter('skippy').get_parameter_value().bool_value 
     
-        # Publisher
+        ## Publishers
         self.pub_reference = self.create_publisher(TFMessage, "/reference_pose", qos_profile)
         self.pub_path = self.create_publisher(Path, "/reference_path", qos_profile)
         self.pub_basket_positions = self.create_publisher(PoseArray, "/basket_positions", qos_profile)
 
-        # Subscriber for basket array world position
-        self.create_subscription(PoseStamped, "/model/basket_array/pose", self.basket_array_callback, qos_profile)
+        ## Subscribers
+        self.create_subscription(PoseStamped, "/model/basket_array/pose", self.basket_array_callback, qos_profile) # Subscriber for basket array world position
         self.create_subscription(TFMessage, "/model/flippy/pose", self.pose_callback, qos_profile_sensor_data)
-
-        
-        # Subscribers for individual basket positions
-        # self.basket_subscribers = []
-        # # self.num_baskets = int(6)  # total number of baskets
-        # self.get_logger().info(f"Subscribing to {self.num_baskets} basket topics")
-        # for b in range(self.num_baskets):
-        #     sub = self.create_subscription(TFMessage, f"/model/basket_array/model/basket_{b+1}_2/pose", 
-        #                                    lambda msg, idx=b: self.basket_callback(msg, idx), qos_profile)
-        #     self.basket_subscribers.append(sub)
 
         self.basket_subscribers = []
         self.num_baskets = self.num_basket_rows * self.num_basket_cols  # total number of baskets
-        for r in range(self.num_basket_rows):
+        for r in range(self.num_basket_rows): # Subscribers for individual basket positions
             for c in range(self.num_basket_cols):
                 sub = self.create_subscription(TFMessage, f"/model/basket_array/model/basket_{r+1}_{c+1}/pose", 
                                                lambda msg, row_idx=r, col_idx=c: self.basket_callback(msg, row_idx, col_idx), qos_profile)
                 self.basket_subscribers.append(sub)
 
 
-        # Store basket positions (local frame)
-        # self.basket_positions = [None] * self.num_baskets
-        self.basket_positions = [[None] * self.num_basket_cols for _ in range(self.num_basket_rows)]
         # Store basket array world transform
         self.array_position = None
         self.array_orientation = None
-        
+
+        # Store basket positions (local frame)
+        self.basket_positions = [[None] * self.num_basket_cols for _ in range(self.num_basket_rows)]
+
         # World frame basket positions
         self.all_baskets = [[None] * self.num_basket_cols for _ in range(self.num_basket_rows)]
         self.points = np.zeros((self.num_basket_rows, 3))  # [x, y, yaw] for each basket
+
         self.num_subPoints = 3  # number of subpoints per basket
         self.points_withSubpoints = np.zeros((self.num_basket_rows*self.num_subPoints, 3))  # [x, y, yaw] for each basket with subpoints
         
@@ -92,11 +97,6 @@ class BasketPath(Node):
 
         self.printPathCounter = 0
 
-
-        # create timer 
-        # timer_period = 1  # seconds
-        # self.timer = self.create_timer(timer_period, self.create_fake_points)
-
         self.get_logger().info(f"BasketPath node initialized")
         self.get_logger().info(f"Number of basket rows: {self.num_basket_rows}")
         self.get_logger().info(f"Number of basket columns: {self.num_basket_cols}")
@@ -104,38 +104,28 @@ class BasketPath(Node):
 
     def basket_array_callback(self, msg):
         """Get the world position of the basket array"""
-        # self.get_logger().info(f"Received basket array pose in frame {msg.header.frame_id}")    
 
         if msg.header.frame_id in ('sydney_regatta', 'world', 'map'):
-            # self.get_logger().info(f"Received basket array pose in frame")
             
             translation = msg.pose.position
-            # self.get_logger().info(f"Translation: {translation}")
             self.array_position = np.array([translation.x, translation.y, translation.z])
-            
+
             quaternion = msg.pose.orientation
-            # self.get_logger().info(f"Quaternion: {quaternion}")
             _, _, self.array_orientation = quaternion_to_euler(quaternion.w, quaternion.x, quaternion.y, quaternion.z)
 
-            # if self.printPathCounter % 10 == 0:
-            #     self.get_logger().info(f"Basket array position: {np.round(self.array_position,2)}, orientation: {np.round(self.array_orientation,2)}")
-            
             self.printPathCounter += 1
-        # Recompute world positions when array position updates
-    
+        
+            # Recompute world positions when array position updates
             self.update_world_positions()
 
 
     def basket_callback(self, msg, row_idx, col_idx):
         """Store individual basket position (in local frame)"""
-        # self.get_logger().info(f"Received position for basket ({row_idx+1}, {col_idx+1})")
 
         translation = msg.transforms[0].transform.translation
         quaternion = msg.transforms[0].transform.rotation
         _, _, yaw = quaternion_to_euler(quaternion.w, quaternion.x, quaternion.y, quaternion.z)
         self.basket_positions[row_idx][col_idx] = np.array([translation.x, translation.y, yaw])
-
-        # self.get_logger().info(f"Received position for basket")
         
         # Update world positions
         self.update_world_positions()
@@ -143,27 +133,18 @@ class BasketPath(Node):
 
     def update_world_positions(self):
         """Convert basket positions from local frame to world frame"""
-        # self.get_logger().info("Updating world positions for baskets")
-        # self.get_logger().info(f"Basket position: {self.basket_positions}")
+
         if self.array_position is None or self.array_orientation is None or self.basket_positions is None:
             self.get_logger().warn("One or more required positions are None")
-            # self.get_logger().info(f"array_p {self.array_position}, array_o {self.array_orientation}, basket_p {self.basket_positions}")
             return
-        # self.get_logger().info(f"Updating world positions for baskets with array position {np.round(self.array_position,2)} and orientation {np.round(self.array_orientation,2)}")
-        # self.get_logger().info(f"Local basket positions:\n{np.round(self.basket_positions,2)}")
-        # self.get_logger().info(f"shape of basket_positions: {np.array(self.basket_positions).shape}, expected ({self.num_basket_rows}, {self.num_basket_cols}, 3)")
+      
         for i, row in enumerate(self.basket_positions):
-            # self.get_logger().info(f"Processing row {i+1}")
             for j, basket_pos in enumerate(row):
-                # self.get_logger().info(f"Processing basket ({i+1}, {j+1})")
                 if basket_pos is not None:
-                    # self.get_logger().info(f"Updating world position for basket ({i+1}, {j+1}) {self.array_orientation}")
                     # Rotate local position by array orientation
                     cos_theta = np.cos(self.array_orientation)
                     sin_theta = np.sin(self.array_orientation)
-                    # self.get_logger().info('basket_pose {}'.format(basket_pos))
-                    # self.get_logger().info(f"Transforming basket {i+1} position {np.round(basket_pos,2)} to world frame")
-                    # self.get_logger().info(f"Transforming basket {i+1} position {np.round(basket_pos,2)} to world frame")
+                 
                     x_world = self.array_position[0] + basket_pos[0] * cos_theta - basket_pos[1] * sin_theta
                     y_world = self.array_position[1] + basket_pos[0] * sin_theta + basket_pos[1] * cos_theta
                     yaw_world = self.array_orientation + basket_pos[2]
@@ -171,21 +152,16 @@ class BasketPath(Node):
                     self.all_baskets[i][j] = np.array([x_world, y_world, yaw_world])
 
                     if j == 1:
-                        # self.get_logger().info(f"Basket ({i+1}, {j+1}) world position: {np.round(self.all_baskets[i][j],2)}")
                         self.points[i] = np.array([x_world, y_world, yaw_world])
                         self.points_withSubpoints[i*self.num_subPoints:(i+1)*self.num_subPoints, :] = self.get_basket_subpoints(self.points[i])
             
-        # if self.printPathCounter % 200 == 0:
-        #     self.get_logger().info(f"Path:\n{np.round(self.points_withSubpoints,2)}")
         
         # Update current goal
         self.current_goal = self.points_withSubpoints[self.current_goal_index]
 
         # self.pub_basket_positions.publish(self.create_path_msg(self.points))
         self.pub_basket_positions.publish(self.create_pose_array(self.all_baskets))
-        # self.get_logger().info("Published basket positions path message")
-        # self.get_logger().info(f"Basket positions:\n{np.round(self.points,2)}")
-        # self.get_logger().info(f"Basket path with subpoints:\n{np.round(self.points_withSubpoints,2)}") 
+        
         
 
     def get_basket_subpoints(self, basket_pose):
@@ -248,17 +224,14 @@ class BasketPath(Node):
             else:
                 self.current_goal_index += 1
             self.current_goal = self.points_withSubpoints[self.current_goal_index]
-            # if self.printPathCounter % 200 == 0:
-            # self.get_logger().info(f"Switching to next goal: {self.current_goal}")
+          
         
         if self.array_position is None or self.array_orientation is None:
             return
-        # self.get_logger().info(f"points shape: {self.points.shape}, points with subpoints shape: {self.points_withSubpoints.shape}")
         self.pub()
 
 
     def create_pose_array(self, all_baskets):
-        # self.get_logger().info(f"Creating PoseArray message for {self.num_basket_rows} rows and {self.num_basket_cols} cols of baskets")
         pose_array_msg = PoseArray()
         pose_array_msg.header.stamp = self.get_clock().now().to_msg()
         pose_array_msg.header.frame_id = "world"
@@ -277,13 +250,11 @@ class BasketPath(Node):
                     pose.pose.orientation.z = q[3]
 
                     pose_array_msg.poses.append(pose.pose)
-        # self.get_logger().info(f"all_baskets: {np.round(np.array(all_baskets).reshape(-1,3),2)}")
 
         return pose_array_msg
 
 
     def create_path_msg(self, points):
-        # self.get_logger().info(f"Creating Path message for {len(points)} points")   
         path_msg = Path()
         path_msg.header.stamp = self.get_clock().now().to_msg()
         path_msg.header.frame_id = "world"
@@ -328,26 +299,23 @@ class BasketPath(Node):
 
         self.pub_reference.publish(reference_msg)
 
-        # add first point to path message
-        # self.get_logger().info(f"basket position 0: {np.round(self.points[0],2)}, the addition {np.round(self.points[0] + np.array([-1.5, 0.0, 0.0]),2)}, subpoints:\n{np.round(self.points_withSubpoints,2)}, shape, {self.points_withSubpoints.shape}")
-        # create two points along the -x axis of the basket to encourage approach from the front, add these to the beginning of the path message
 
         separator = 0.5
         
         if self.isSkippy:
             separator = 0.1
 
-        ## REMOVED FOR TESTING TODO EMM 
+        ## REMOVED FOR TESTING 
         point1 = self.points[0] + -3*separator*np.array([np.cos(self.points[0][2]), np.sin(self.points[0][2]), 0.0])  # 1.5 meters in front of the first basket
         point2 = self.points[0] + -2*separator*np.array([np.cos(self.points[0][2]), np.sin(self.points[0][2]), 0.0])  # 1 meter in front of the first basket
         point3 = self.points[0] + -1*separator*np.array([np.cos(self.points[0][2]), np.sin(self.points[0][2]), 0.0])  # 0.5 meters in front of the first basket
         
         self.points_toPub = np.concatenate((np.reshape(point1, (1,3)), np.reshape(point2, (1,3)), np.reshape(point3, (1,3)), self.points_withSubpoints), axis=0)
 
+        ### other variations of subpoints... 
         # self.points_toPub = np.concatenate((np.reshape(self.points[0] + np.array([-1.5, 0.0, 0.0]), (1,3)), self.points_toPub), axis=0)  
-        
         # self.points_toPub = self.points_withSubpoints
-    # if  self.printPathCounter % 200 == 0:
+
         self.get_logger().info(f"Path:\n{np.round(self.points_toPub,2)}")
         self.pub_path.publish(self.create_path_msg(self.points_toPub))
 

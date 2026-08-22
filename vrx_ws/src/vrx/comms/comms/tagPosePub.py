@@ -9,11 +9,16 @@ from tf2_msgs.msg import TFMessage
 from geometry_msgs.msg import TransformStamped, PoseStamped, PoseArray
 import math
 import yaml
+import matplotlib.pyplot as plt
 
 class TagPosePublisher(Node):
 	"""
 		Node that takes in positions of tags from tag identifier and creates tracks of each tag 
 
+		Publishes 
+		- pose of flippy based on TAG 5
+		- pose of each basket based on grouping of tags in the basket and their positions relative to each other
+		- annotated video with tag axes and tracks drawn on it
 	"""
 	def __init__(self):
 
@@ -31,7 +36,6 @@ class TagPosePublisher(Node):
 		self.declare_parameter('num_basket_cols', 3)
 		self.num_basket_cols = self.get_parameter('num_basket_cols').get_parameter_value().integer_value
 
-
 		## SUBSCRIBERS
 		self.create_subscription(Image, "/video", self.image_callback, qos_profile_sensor_data)
 
@@ -46,14 +50,13 @@ class TagPosePublisher(Node):
 			for c in range(self.num_basket_cols):
 				self.basket_publishers[r][c] = self.create_publisher(TFMessage, f"/model/basket_array/model/basket_{r+1}_{c+1}/pose", qos_profile)
 
-		
-
+	
 		# CAM SETUP
 		self.cv_bridge = CvBridge()
 		self.aruco_dict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_250)
 		self.aruco_parameters = cv2.aruco.DetectorParameters_create()
 
-		fname = '/home/emenezes/oyster_sim/vrx_ws/src/vrx/comms/comms/calibration_chessboard_4k_tank.yaml' # the tank doesn't work well
+		fname = '/home/emenezes/oyster_sim/vrx_ws/src/vrx/comms/comms/calibration_chessboard_4k_tank.yaml' # CHANGE PATH TO CALIBRATION FILE
 		fs = cv2.FileStorage(fname, cv2.FILE_STORAGE_READ)
 		if not fs.isOpened():
 			raise RuntimeError(f"Failed to open {fname}")
@@ -70,7 +73,7 @@ class TagPosePublisher(Node):
 		self.basket_positions = np.array([[None] * self.num_basket_cols for _ in range(self.num_basket_rows)]) 
 		self.get_logger().info(f"Initialized basket_positions with shape {self.basket_positions.shape}")
 		self.map_tag_to_basket = {
-									1: (36, 39), 
+									1: (36, 39), # aruco tag ids on baskets (spaced by 3 for convenience) 
 									4: (95, 98),
 									7: (75, 78),
 									10: (60, 63),
@@ -96,6 +99,13 @@ class TagPosePublisher(Node):
 
 		self.printCount = 0
 
+		self.prev_tvec = None
+		self.prev_rvec = None
+		self.dt = 0.1  # time interval between frames
+		self.prev_timestamp = None
+
+		self.vels = []
+
 		self.get_logger().info("TagPosePublisher initialized")
 
 
@@ -118,7 +128,7 @@ class TagPosePublisher(Node):
 
 			self.basket_bools = np.zeros((self.num_basket_rows*self.num_basket_cols, 1), dtype=bool) # reset basket bools each frame
 			self.array_bool = False # bool for whether to publish array pose based on if we have already seen the center or not 
-			#
+			
 			#  get pixel of middle 
 			rvecs, tvecs, _ = cv2.aruco.estimatePoseSingleMarkers(corners, 0.035, self.camera_matrix, self.dist_coeffs) # 0.075
 			for i, tag_id in enumerate(ids.flatten()):
@@ -154,9 +164,7 @@ class TagPosePublisher(Node):
 				
 				# from grouping of tags, determine which basket
 				basket_idx = next((idx for idx, tags in self.map_tag_to_basket.items() if tag_id in tags), None) # get basket index from tag id
-				# self.get_logger().info(f"Tag {tag_id} mapped to basket {basket_idx}")
 				if basket_idx is None:
-					# self.get_logger().warn(f"Tag {tag_id} not mapped to any basket")
 					continue
 				if self.map_tag_to_basket[basket_idx][0] == tag_id: # if center tag, use its pose as basket pose
 					basket_pose = (rvec, tvec)
@@ -205,16 +213,33 @@ class TagPosePublisher(Node):
 
 		w, x, y, z = euler_to_quaternion(r, p, -yaw) # convert back to quaternion to ensure it's normalized and in correct format after flipping
 
+		## GET DT
+		self.dt = self.get_clock().now().to_msg().nanosec - self.prev_timestamp.nanosec if self.prev_timestamp is not None else 0.1
+		self.prev_timestamp = self.get_clock().now().to_msg()
+
+		## GET VELOCITY IN WORLD FRAME
+		if self.prev_tvec is not None:
+			# self.get_logger().info(f"Prev tvec: {np.round(self.prev_tvec, 3)}, Current: {np.round(tvec, 3)}, dt = {np.round(self.dt, 3)}")
+			# Calculate velocity in world frame
+			velocity = (tvec[0, :2] - self.prev_tvec[0, :2]) / (np.abs(self.dt)*1e-9)
+			speed = np.linalg.norm(velocity)
+			self.vels.append(speed)
+			self.get_logger().info(f"Flippy velocity from tag {tag_id}: {np.round(velocity, 3)}, \t Speed: {np.round(speed, 3)}, \t  dt = {np.round(np.abs(self.dt)*1e-9, 3)}")
+
+		self.prev_tvec = tvec.copy()
+		self.prev_rvec = rvec.copy()
+
 		# reform rvec and tvec
 		# rvec, _ = cv2.Rodrigues(rotation_matrix)
 		# tvec = np.array([[tvec[0,0], -tvec[0,1], tvec[0,2]]])
 
 		# # center is actually 10cm down the y axis of the tag in the tags frame
-		tvec[0, 0] = tvec[0, 0] + (-np.sin(yaw) * 0.08)  # adjust x position
-		tvec[0, 1] = tvec[0, 1] + (np.cos(yaw) * 0.08)  # adjust y position
+		tvec[0, 0] = tvec[0, 0] + (-np.sin(yaw) * 0.12)  # adjust x position # EMM changed from 0.08 to0.1 5/20/26
+		tvec[0, 1] = tvec[0, 1] + (np.cos(yaw) * 0.12)  # adjust y position
 
-		if self.printCount % 20 == 0:
-			self.get_logger().info(f"Final flippy pose from tag {tag_id} with tvec {np.round(tvec, 3)}")
+		# if self.printCount % 20 == 0:
+		# 	self.get_logger().info(f"Final flippy pose from tag {tag_id} with tvec {np.round(tvec, 3)}")
+
 
 		# Create and publish TFMessage
 		tf_msg = TFMessage()
@@ -232,11 +257,6 @@ class TagPosePublisher(Node):
 		transform.transform.rotation.z = z
 		self.pubFlippy.publish(tf_msg)
 
-		# self.get_logger().info(f"tvec shape{tvec.shape}")
-
-		
-
-		# self.get_logger().info(f" tvec {np.round(tvec, 3)}")
 
 		return (rvec, tvec)
 
@@ -254,7 +274,6 @@ class TagPosePublisher(Node):
 		b_tvec = np.array([[tvec_basket_world[0][0], -tvec_basket_world[0][1], tvec_basket_world[0][2]]]) # 3x1
 		
 		array_rvec, array_tvec = array_pose
-		# self.get_logger().info(f"pre pub array tvec {np.round(array_tvec, 3)}") if array_tvec is not None else None
 		array_rotation_matrix = cv2.Rodrigues(array_rvec)[0]
 		array_rotation_matrix = array_rotation_matrix @ np.array([[1, 0, 0], [0, -1, 0], [0, 0, -1]]) # flip y and z axes to match world CCW coordinate system
 		array_w, array_x, array_y, array_z = rotation_matrix_to_quaternion(array_rotation_matrix)
@@ -264,8 +283,6 @@ class TagPosePublisher(Node):
 
 		# array and basket are in same z, both are in the same frame here, but we are transferring the basket into the array fram
 		rotation_mat = array_rotation_matrix.T @ basket_rotation_matrix # rotation from basket frame to array frame
-		# self.get_logger().info(f"Rotation matrix from basket frame to array frame for basket {basket_idx}:\n{np.round(rotation_mat, 3)}")
-		# self.get_logger().info(f"shape of rotation matrix: {rotation_mat.shape}, tvec shape: {tvec_basket_world.shape}, array tvec shape: {array_tvec.shape}")
 		tvec_in_array = array_rotation_matrix @ (b_tvec[0] - a_tvec[0]) # translation from basket frame to array frame
 		basket_in_array_w, basket_in_array_x, basket_in_array_y, basket_in_array_z = rotation_matrix_to_quaternion(rotation_mat)
 		r, p, yaw = quaternion_to_euler(basket_in_array_w, basket_in_array_x, basket_in_array_y, basket_in_array_z)
@@ -334,6 +351,38 @@ class TagPosePublisher(Node):
 		np.save('/home/emenezes/oyster_sim/vrx_ws/src/vrx/comms/comms/tag_tracks.npy', self.prev_tags)
 		self.get_logger().info(f"Saved tag tracks")
 
+
+
+	def plotSpeed(self):
+
+		## Running average of speeds
+		running_avg = []
+		window_size = 8
+		for i in range(len(self.vels)):
+			if i < window_size:
+				running_avg.append(np.mean(self.vels[:i+1]))
+			else:
+				running_avg.append(np.mean(self.vels[i-window_size+1:i+1]))
+
+		slower_running_avg = []
+		slower_window_size = 16
+		for i in range(len(self.vels)):
+			if i < slower_window_size:
+				slower_running_avg.append(np.mean(self.vels[:i+1]))
+			else:
+				slower_running_avg.append(np.mean(self.vels[i-slower_window_size+1:i+1]))
+
+		plt.figure()
+		plt.plot(self.vels, label='Instantaneous Speed')
+		plt.plot(running_avg, label='Running Average')
+		plt.plot(slower_running_avg, label='Slower Running Average')
+		plt.xlabel('Time')
+		plt.ylabel('Speed')
+		plt.title('Flippy Speed Over Time')
+		plt.legend()
+		plt.grid(True)
+		plt.savefig('flippy_speed.png')
+		plt.show()
 
 
 
@@ -415,6 +464,7 @@ def main(args=None):
 	finally:
 		node.get_logger().info("TagPosePublisher shutting down")
 		# node.saveValues()
+		node.plotSpeed()
 		node.destroy_node()
 		if rclpy.ok():
 			

@@ -22,8 +22,6 @@ setup(
         'console_scripts': [
             'static_reference = planner.staticReference:main',
             'static_reference_path = planner.staticReferencePath:main',
-            'los_planner = planner.LOS:main',
-            'los_planner_4sm = planner.LOS_4stateM:main',
             'loose_baskets_path = planner.looseBasketsPath:main',
             'basket_path = planner.basketPath:main'
         ],

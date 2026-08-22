@@ -61,7 +61,7 @@ class Pos_PID_Path_4SM(Node):
 		self.ki_sway = 0.5
 		self.kd_sway = 5.0 
 
-		self.integral_limit = 10.0  # tune
+		self.integral_limit = 20.0  # tune
 		self.I_surge = 0.0
 		self.I_sway = 0.0
 		self.I_yaw = 0.0
@@ -260,7 +260,7 @@ class Pos_PID_Path_4SM(Node):
 
 			for basket in self.baskets:
 				# self.get_logger().info(f"Checking basket at position: {np.round(basket,3)}, goal_point: {np.round(goal_point,3)}")
-				if (abs(goal_point[0] - basket[0]) < 0.05 and abs(goal_point[1] - basket[1]) < 0.05) or self.points_traveled in [4, 7, 10, 13, 16, 19]: #and abs((goal_point[2] - basket[2])) < 0.05
+				if (abs(goal_point[0] - basket[0]) < 0.05 and abs(goal_point[1] - basket[1]) < 0.05) or self.points_traveled in [1, 4, 7, 10, 13, 16]: ###or self.points_traveled in [4, 7, 10, 13, 16, 19] : #and abs((goal_point[2] - basket[2])) < 0.05
 					# if self.pidPrintCount % 10 == 0:
 					# 	self.get_logger().info(f"Num Baskets: {len(self.baskets)}, basket found at position: {np.round(basket,3)}")
 						# self.get_logger().info(f"Targeting basket at position: {np.round(self.basket_pos,3)}")

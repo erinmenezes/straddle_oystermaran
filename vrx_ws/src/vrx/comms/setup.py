@@ -22,8 +22,7 @@ setup(
         'console_scripts': [
             'mqtt_publisher = comms.mqttPub:main',
             'video = comms.video:main',
-            'tag_pose_publisher = comms.tagPosePub:main',
-            'line_detector = comms.lineDetector:main' 
+            'tag_pose_publisher = comms.tagPosePub:main' 
         ],
     },
 )

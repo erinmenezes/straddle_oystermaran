@@ -14,6 +14,26 @@ MQTT_BROKER = "localhost"  # replace with your broker IP
 MQTT_PORT = 1883
 
 class MQTTPublisher(Node):
+	'''
+	ROS2 node that subscribes to thruster commands and publishes them to an MQTT topic.
+	Thruster command topics:
+	- flippy/thrusters/front_right/thrust
+	- flippy/thrusters/front_left/thrust
+	- flippy/thrusters/back_right/thrust
+	- flippy/thrusters/back_left/thrust
+	
+	MQTT topic:
+	- thrusters: comma-separated string of thruster values in order FR, FL, BR, BL
+	
+	Thruster command values are expected to be in the range -100 to 100, where:
+	- For front right (FR): positive is to the right, negative is to the left
+	- For front left (FL): positive is to the left, negative is to the right
+	- For back right (BR): positive is forward, negative is backward
+	- For back left (BL): positive is forward, negative is backward
+	
+	The node also clips thruster command values to the range -100 to 100 and converts them to a PWM range of 1500 +/- 100.
+	
+	'''
 	def __init__(self):
 
 		super().__init__('mqtt_publisher')
@@ -57,12 +77,10 @@ class MQTTPublisher(Node):
 			elif msg.data > clipVal:
 				msg.data = clipVal
 			if idx in [0, 1, 3]: 
-				# print('here', idx, msg.data)
 				msg.data = -msg.data
 			self.thruster_values[idx] = 1500 + msg.data  # Assuming msg.data is in range -100 to 100
 		else:
 			if idx in [0, 1, 3]: 
-				# print('here 1500', idx, msg.data)
 				msg.data = abs((msg.data-1500) - 1500.0) # flip around 1500
 			self.thruster_values[idx] = msg.data 
 		

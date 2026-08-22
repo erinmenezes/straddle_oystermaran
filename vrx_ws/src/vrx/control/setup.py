@@ -22,15 +22,16 @@ setup(
         'console_scripts': [
             'open_loop = control.openLoop:main',
             'pid_surge = control.pid_surge:main',
-            'pid_yaw = control.pid_yaw:main',      
+            'pid_yaw = control.pid_yaw:main',
+
             'pos_pid = control.pos_pid:main',
             'mini_pos_pid = control.pos_pid_mini:main',
+
             'boat_mpc = control.mpc:main',
-            'pos_pid_test = control.pos_pid_test:main',
-            'pos_pid_timer = control.pos_pid_timer:main',
+            'mini_boat_mpc = control.mpc_mini:main',
+            
             'manual = control.manual:main',
             'mini_manual = control.manual_mini:main',
-            'mini_boat_mpc = control.mpc_mini:main'
         ],
     },
 )
